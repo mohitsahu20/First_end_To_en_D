@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <title>SysWatch — Your Machine, Unpacked</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e1b;--panel:rgba(18,27,47,.9);--line:rgba(155,180,230,.13);--text:#f1f5ff;--muted:#9caaca;--blue:#79aaff;--cyan:#68e0da;--purple:#b49aff;--green:#76e2ad;--orange:#ffc47a;--red:#ff8295;--shadow:0 18px 50px rgba(0,0,0,.23)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 12% 0%,rgba(63,105,190,.2),transparent 34rem),radial-gradient(ellipse at 92% 12%,rgba(119,78,190,.17),transparent 32rem),var(--bg);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit}.page{max-width:1240px;padding:28px 24px 56px;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#08121e;background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--purple));box-shadow:0 8px 25px rgba(104,224,218,.2);font-size:22px;font-weight:900}.brand-name{font-weight:800;letter-spacing:.08em;font-size:14px}.brand-sub{color:var(--muted);font-size:11px;letter-spacing:.04em}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.live-pill,.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);background:rgba(18,27,47,.65);font-size:11px;letter-spacing:.04em}.live-dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.live-pill.offline .live-dot{background:var(--red);box-shadow:0 0 12px var(--red)}.btn{border:1px solid var(--line);color:var(--text);background:#17233c;border-radius:10px;padding:9px 13px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:rgba(121,170,255,.5);background:#1c2c4a}.btn.primary{color:#07111e;font-weight:750;border:0;background:linear-gradient(110deg,var(--cyan),var(--blue))}.hero{position:relative;overflow:hidden;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(25,42,72,.94),rgba(21,27,51,.86) 58%,rgba(53,37,83,.72));box-shadow:var(--shadow);margin-bottom:18px}.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-90px;top:-180px;border:1px solid rgba(180,154,255,.18);box-shadow:0 0 0 28px rgba(180,154,255,.025),0 0 0 58px rgba(180,154,255,.02);pointer-events:none}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{margin:10px 0 7px;font-size:clamp(28px,4vw,43px);line-height:1.1;letter-spacing:-.045em}.hero p{margin:0;color:#b5c3e0;max-width:650px}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;flex-wrap:wrap}.machine-line{display:flex;gap:9px;flex-wrap:wrap}.machine-line span{padding:7px 10px;border-radius:8px;background:rgba(6,12,25,.32);color:#d6e2fb;font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 2px 13px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric,.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(14px)}.metric{padding:18px;min-width:0}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric-label{color:var(--muted);font-size:12px;font-weight:650}.metric-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(121,170,255,.12);color:var(--blue);font-size:16px}.metric-value{font-size:31px;font-weight:780;letter-spacing:-.05em;margin:12px 0 2px}.metric-detail{color:var(--muted);font-size:11px;min-height:18px}.track{height:6px;border-radius:20px;overflow:hidden;margin-top:15px;background:#26324a}.bar{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .5s}.bar.memory{background:linear-gradient(90deg,#a78bfa,#e49cf5)}.bar.disk{background:linear-gradient(90deg,#ffbd78,#ff8d9d)}.bar.swap{background:linear-gradient(90deg,#9cb0c9,#6f92bd)}.layout-two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{padding:20px;min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel-title h3{margin:0;font-size:14px}.panel-title span{color:var(--muted);font-size:11px}.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.spec{padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(8,14,28,.32);min-width:0}.spec .k{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.09em}.spec .v{margin-top:5px;font-size:12px;font-weight:650;overflow-wrap:anywhere}.spec .hint{margin-top:3px;color:#7282a4;font-size:10px}.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border-bottom:0}.list-main{min-width:0}.list-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}.list-sub{font-size:10px;color:var(--muted);margin-top:2px}.list-value{font-size:11px;color:#dce6fb;text-align:right;white-space:nowrap}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--green)}.status-dot.down{background:var(--red)}.storage-item{padding:12px 0;border-bottom:1px solid var(--line)}.storage-item:last-child{border:0}.storage-top{display:flex;justify-content:space-between;gap:12px;font-size:11px}.storage-top strong{font-weight:700}.storage-top span{color:var(--muted)}.storage-track{height:7px;margin-top:9px;border-radius:20px;background:#26324a;overflow:hidden}.storage-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--orange),var(--red))}.fun-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(110deg,rgba(23,49,65,.8),rgba(38,31,67,.82));border-color:rgba(104,224,218,.18)}.fun-copy h3{margin:0 0 5px;font-size:15px}.fun-copy p{margin:0;color:#adbedb;font-size:12px}.vibe{display:inline-block;color:var(--cyan);font-weight:800}.disclaimer{margin-top:20px;padding:16px 18px;border:1px solid rgba(255,196,122,.2);border-radius:13px;background:rgba(70,48,22,.15);color:#b8c3da;font-size:11px}.disclaimer strong{color:#ffd39b}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#71809f;font-size:10px;margin:16px 3px 0}.empty{color:var(--muted);font-size:12px;padding:12px 0}
+    @media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout-two{grid-template-columns:1fr}}
+    @media(max-width:540px){.page{padding:18px 13px 35px}.topbar{align-items:flex-start;flex-direction:column}.hero{padding:22px 18px}.metrics{gap:9px}.metric{padding:14px}.metric-value{font-size:26px}.spec-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">⌘</div><div><div class="brand-name">SYSWATCH</div><div class="brand-sub">YOUR MACHINE, UNPACKED</div></div></div>
+    <div class="top-actions">
+      <div class="live-pill" id="live-pill"><span class="live-dot"></span><span id="connection-text">CONNECTING</span></div>
+      <button class="btn" id="refresh-button">↻ Refresh</button>
+      <button class="btn primary" id="copy-button">Copy system summary</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Local system explorer · live snapshot</div>
+    <h1 id="hero-os">Meet your machine.</h1>
+    <p id="hero-description">A quick look at the operating system, hardware resources and environment running this dashboard.</p>
+    <div class="hero-bottom"><div class="machine-line"><span>▣ <b id="hostname">Detecting hostname…</b></span><span>⌁ <b id="architecture">Detecting architecture…</b></span><span>◷ Updated <b id="last-updated">—</b></span></div><div class="tag">NO ACCOUNT · LOCAL DASHBOARD</div></div>
+  </section>
+
+  <div class="section-head"><div><h2>Resource snapshot</h2><p>The live vital signs of the machine.</p></div><span class="tag">AUTO REFRESH · 3 SEC</span></div>
+  <section class="metrics">
+    <article class="metric"><div class="metric-top"><span class="metric-label">PROCESSOR · CPU</span><span class="metric-icon">◈</span></div><div class="metric-value" id="cpu-value">—</div><div class="metric-detail" id="cpu-detail">Waiting for CPU data</div><div class="track"><div class="bar" id="cpu-bar"></div></div></article>
+    <article class="metric"><div class="metric-top"><span class="metric-label">MEMORY · RAM</span><span class="metric-icon">▤</span></div><div class="metric-value" id="ram-value">—</div><div class="metric-detail" id="ram-detail">Waiting for memory data</div><div class="track"><div class="bar memory" id="ram-bar"></div></div></article>
+    <article class="metric"><div class="metric-top"><span class="metric-label">STORAGE · DISK</span><span class="metric-icon">▣</span></div><div class="metric-value" id="disk-value">—</div><div class="metric-detail" id="disk-detail">Waiting for storage data</div><div class="track"><div class="bar disk" id="disk-bar"></div></div></article>
+    <article class="metric"><div class="metric-top"><span class="metric-label">SWAP MEMORY</span><span class="metric-icon">⇄</span></div><div class="metric-value" id="swap-value">—</div><div class="metric-detail" id="swap-detail">Waiting for swap data</div><div class="track"><div class="bar swap" id="swap-bar"></div></div></article>
+  </section>
+
+  <div class="section-head"><div><h2>Machine identity</h2><p>What this computer is, what it runs, and where the app is executing.</p></div></div>
+  <section class="layout-two">
+    <article class="panel">
+      <div class="panel-title"><h3>Operating system & platform</h3><span>IDENTITY</span></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="k">Operating system</div><div class="v" id="os-name">—</div><div class="hint">The OS family and edition detected by Python.</div></div>
+        <div class="spec"><div class="k">Distribution</div><div class="v" id="os-distro">—</div><div class="hint">Linux distribution or platform family.</div></div>
+        <div class="spec"><div class="k">OS version</div><div class="v" id="os-version">—</div><div class="hint">The version string reported by the OS.</div></div>
+        <div class="spec"><div class="k">Kernel / release</div><div class="v" id="os-kernel">—</div><div class="hint">The kernel or system release identifier.</div></div>
+        <div class="spec"><div class="k">Kernel details</div><div class="v" id="os-kernel-detail">—</div><div class="hint">Additional build information from the platform.</div></div>
+        <div class="spec"><div class="k">Architecture</div><div class="v" id="os-architecture">—</div><div class="hint">CPU / machine architecture, such as x86_64 or aarch64.</div></div>
+        <div class="spec"><div class="k">System bitness</div><div class="v" id="os-bits">—</div><div class="hint">Bitness of the Python runtime.</div></div>
+        <div class="spec"><div class="k">Hostname</div><div class="v" id="os-hostname">—</div><div class="hint">The local network name of this machine.</div></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="panel-title"><h3>Processor & runtime</h3><span>HARDWARE / SOFTWARE</span></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="k">Processor model</div><div class="v" id="cpu-model">—</div><div class="hint">Model name reported by the operating system.</div></div>
+        <div class="spec"><div class="k">Physical cores</div><div class="v" id="cpu-physical">—</div><div class="hint">Physical CPU cores, when detectable.</div></div>
+        <div class="spec"><div class="k">Logical cores</div><div class="v" id="cpu-logical">—</div><div class="hint">Logical processors visible to this process.</div></div>
+        <div class="spec"><div class="k">Current frequency</div><div class="v" id="cpu-frequency">—</div><div class="hint">May not be reported by every platform or VM.</div></div>
+        <div class="spec"><div class="k">Python runtime</div><div class="v" id="python-version">—</div><div class="hint">Python version used to run this Flask app.</div></div>
+        <div class="spec"><div class="k">Python implementation</div><div class="v" id="python-implementation">—</div><div class="hint">Usually CPython.</div></div>
+        <div class="spec"><div class="k">Visible processes</div><div class="v" id="process-count">—</div><div class="hint">Processes visible to the app's permissions.</div></div>
+        <div class="spec"><div class="k">System booted</div><div class="v" id="boot-time">—</div><div class="hint">Boot time reported by the operating system.</div></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head"><div><h2>Storage & connectivity</h2><p>Mounted volumes and network interfaces visible to the app.</p></div></div>
+  <section class="layout-two">
+    <article class="panel"><div class="panel-title"><h3>Storage volumes</h3><span id="storage-count">—</span></div><div id="storage-list" class="list"><div class="empty">Waiting for storage information…</div></div></article>
+    <article class="panel">
+      <div class="panel-title"><h3>Network interfaces</h3><span>LINK STATUS</span></div>
+      <div id="network-list" class="list"><div class="empty">Waiting for network information…</div></div>
+      <div class="list-row"><div class="list-main"><div class="list-name">Total downloaded</div><div class="list-sub">Cumulative interface counter</div></div><div class="list-value" id="network-down">—</div></div>
+      <div class="list-row"><div class="list-main"><div class="list-name">Total uploaded</div><div class="list-sub">Cumulative interface counter</div></div><div class="list-value" id="network-up">—</div></div>
+    </article>
+  </section>
+
+  <div class="section-head"><div><h2>Extra details</h2><p>Optional hardware readings, when the OS exposes them.</p></div></div>
+  <section class="layout-two">
+    <article class="panel"><div class="panel-title"><h3>Power & sensors</h3><span>OPTIONAL</span></div><div class="list-row"><div class="list-main"><div class="list-name">Battery</div><div class="list-sub">Battery charge and power connection, if available</div></div><div class="list-value" id="battery">Not reported</div></div><div id="temperature-list" class="list"><div class="empty">No temperature sensors reported (normal on many systems).</div></div></article>
+    <article class="panel"><div class="panel-title"><h3>Network counters</h3><span>ALL VISIBLE INTERFACES</span></div><div class="list-row"><div class="list-main"><div class="list-name">Packets received</div><div class="list-sub">Cumulative since counters were reset</div></div><div class="list-value" id="packets-in">—</div></div><div class="list-row"><div class="list-main"><div class="list-name">Packets sent</div><div class="list-sub">Cumulative since counters were reset</div></div><div class="list-value" id="packets-out">—</div></div><div class="list-row"><div class="list-main"><div class="list-name">Application role</div><div class="list-sub">The Flask process serving this page</div></div><div class="list-value">Local web app</div></div></article>
+  </section>
+
+  <div class="section-head"><div><h2>Fun corner</h2><p>Because system information does not have to look like a tax form.</p></div></div>
+  <section class="panel fun-panel"><div class="fun-copy"><h3>Today's machine mood: <span class="vibe" id="machine-mood">Taking a look…</span></h3><p id="mood-description">Checking the vibes of your CPU and memory.</p></div><button class="btn primary" id="surprise-button">✦ Give me a system fact</button></section>
+
+  <section class="disclaimer"><strong>⚠ Learning-project disclaimer:</strong> SysWatch is a local educational dashboard, not a professional monitoring, benchmarking, security or diagnostic product. Values are best-effort readings supplied by the operating system and may be incomplete or unavailable depending on hardware, permissions, virtual machines and platform support. When run inside Docker, readings can describe the container's view of resources rather than the full host. GPU details, exact hardware inventories, IP addresses and MAC addresses are intentionally not collected. The app does not intentionally send metrics to an external service. It has no authentication; keep it on a trusted machine and do not expose it directly to the public internet.</section>
+  <footer class="footer"><span>SYSWATCH · A small Python + Flask learning project</span><span id="footer-status">Waiting for first snapshot…</span></footer>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let latestStats = null;
+  const facts = [
+    "Your operating system is the manager. The kernel is the part that talks closest to the hardware.",
+    "RAM is working memory: fast, temporary space for things your computer is doing right now.",
+    "A logical CPU is what the operating system schedules work onto. It is not always a separate physical core.",
+    "Disk space is long-term storage. It stays there after a reboot; RAM does not.",
+    "Network byte counters are cumulative. They usually reset when an interface or system restarts.",
+    "A container is isolated, but on ordinary Linux Docker setups it still shares the host machine's kernel.",
+    "Uptime tells you how long the operating system has been running, not how long this browser tab has been open."
+  ];
+  function bytes(value) {
+    if (value === null || value === undefined || Number.isNaN(Number(value))) return "Not reported";
+    let n = Number(value), i = 0; const units = ["B","KB","MB","GB","TB"];
+    while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+    return `${n.toFixed(i === 0 ? 0 : 2)} ${units[i]}`;
+  }
+  function setText(id, value) { $(id).textContent = value === null || value === undefined || value === "" ? "Not reported" : value; }
+  function setBar(id, value) { $(id).style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`; }
+  function percent(value) { return `${Number(value || 0).toFixed(1)}%`; }
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function renderStorage(items) {
+    $("storage-count").textContent = `${items.length} volume(s)`;
+    if (!items.length) { $("storage-list").innerHTML = '<div class="empty">No mounted volumes could be read.</div>'; return; }
+    $("storage-list").innerHTML = items.map(item => `<div class="storage-item"><div class="storage-top"><strong>${escapeHtml(item.mountpoint)} · ${percent(item.percent)}</strong><span>${bytes(item.used)} / ${bytes(item.total)}</span></div><div class="storage-track"><div class="storage-fill" style="width:${Math.max(0,Math.min(100,item.percent))}%"></div></div><div class="list-sub">${escapeHtml(item.device)} · ${escapeHtml(item.filesystem)} · ${bytes(item.free)} free</div></div>`).join("");
+  }
+  function renderNetwork(items) {
+    if (!items.length) { $("network-list").innerHTML = '<div class="empty">No network interface details are available.</div>'; return; }
+    $("network-list").innerHTML = items.map(item => `<div class="list-row"><div class="list-main"><div class="list-name"><span class="status-dot ${item.is_up ? "" : "down"}"></span>${escapeHtml(item.name)}</div><div class="list-sub">${item.is_up ? "Link is up" : "Link is down"} · MTU ${item.mtu || "?"}</div></div><div class="list-value">${item.speed_mbps ? `${item.speed_mbps} Mbps` : "Speed n/a"}</div></div>`).join("");
+  }
+  function renderOptional(optional) {
+    const battery = optional.battery;
+    setText("battery", battery ? `${battery.percent ?? "?"}%${battery.plugged_in === null ? "" : battery.plugged_in ? " · Plugged in" : " · On battery"}` : "Not available");
+    const temps = optional.temperatures || [];
+    $("temperature-list").innerHTML = temps.length ? temps.map(item => `<div class="list-row"><div class="list-main"><div class="list-name">${escapeHtml(item.label)}</div><div class="list-sub">${escapeHtml(item.sensor)}</div></div><div class="list-value">${item.celsius.toFixed(1)} °C</div></div>`).join("") : '<div class="empty">No temperature sensors reported. This is normal on many laptops, VMs and containers.</div>';
+  }
+  function updateMood(cpu, ram) {
+    let mood, description;
+    if (cpu >= 85 || ram >= 90) { mood = "Working hard 🔥"; description = "A lot is happening. Your machine could use a breather—or perhaps you just opened 47 browser tabs."; }
+    else if (cpu >= 55 || ram >= 75) { mood = "In the zone ⚡"; description = "Busy, but handling business. The silicon gears are turning."; }
+    else if (cpu <= 10 && ram <= 55) { mood = "Chilling 😎"; description = "Low pressure, calm circuits. Your machine is enjoying a quiet moment."; }
+    else { mood = "Cruising along 🚀"; description = "A healthy-looking workload snapshot. Nothing dramatic in this quick glance."; }
+    setText("machine-mood", mood); setText("mood-description", description);
+  }
+  function render(data) {
+    latestStats = data;
+    const s=data.system,c=data.cpu,m=data.memory,n=data.network,r=data.runtime;
+    setText("hero-os",s.name || "Meet your machine.");
+    setText("hero-description",`${s.family || "System"} environment · A live snapshot of the resources visible to this app.`);
+    setText("hostname",s.hostname); setText("architecture",s.architecture); setText("last-updated",new Date(data.updated_at).toLocaleTimeString());
+    setText("cpu-value",percent(c.usage_percent)); setText("cpu-detail",`${c.logical_cores ?? "?"} logical processor(s)`); setBar("cpu-bar",c.usage_percent);
+    setText("ram-value",percent(m.percent)); setText("ram-detail",`${bytes(m.used)} used of ${bytes(m.total)} · ${bytes(m.available)} available`); setBar("ram-bar",m.percent);
+    const mainDisk=(data.storage || []).find(item=>item.mountpoint === "/" || item.mountpoint === "C:\\") || (data.storage || [])[0];
+    if(mainDisk){setText("disk-value",percent(mainDisk.percent));setText("disk-detail",`${bytes(mainDisk.used)} used of ${bytes(mainDisk.total)}`);setBar("disk-bar",mainDisk.percent);}else{setText("disk-value","N/A");setText("disk-detail","No disk usage data");setBar("disk-bar",0);}
+    setText("swap-value",percent(m.swap_percent));setText("swap-detail",`${bytes(m.swap_used)} used of ${bytes(m.swap_total)}`);setBar("swap-bar",m.swap_percent);
+    setText("os-name",s.name);setText("os-distro",s.distribution);setText("os-version",s.version);setText("os-kernel",s.kernel);setText("os-kernel-detail",s.kernel_detail);setText("os-architecture",s.architecture);setText("os-bits",s.bits);setText("os-hostname",s.hostname);
+    setText("cpu-model",c.model);setText("cpu-physical",c.physical_cores);setText("cpu-logical",c.logical_cores);setText("cpu-frequency",c.frequency.current_mhz ? `${c.frequency.current_mhz} MHz` : "Not reported");setText("python-version",s.python);setText("python-implementation",s.python_implementation);setText("process-count",r.process_count);setText("boot-time",r.boot_time ? new Date(r.boot_time).toLocaleString() : "Not reported");
+    renderStorage(data.storage || []);renderNetwork(n.interfaces || []);renderOptional(data.optional || {});
+    setText("network-down",bytes(n.bytes_received));setText("network-up",bytes(n.bytes_sent));setText("packets-in",Number(n.packets_received || 0).toLocaleString());setText("packets-out",Number(n.packets_sent || 0).toLocaleString());
+    updateMood(c.usage_percent,m.percent);setText("footer-status",`System uptime: ${Math.floor(r.uptime_seconds/86400)}d ${Math.floor(r.uptime_seconds%86400/3600)}h · Updated ${new Date(data.updated_at).toLocaleTimeString()}`);
+  }
+  async function refresh() {
+    try {
+      const response=await fetch("/api/stats",{cache:"no-store"});
+      if(!response.ok)throw new Error(`Server returned ${response.status}`);
+      const data=await response.json();if(data.error)throw new Error(data.error);
+      $("live-pill").classList.remove("offline");setText("connection-text","LIVE");render(data);
+    } catch(error) { $("live-pill").classList.add("offline");setText("connection-text","OFFLINE");setText("footer-status",error.message || "Unable to fetch system information.");console.error("SysWatch refresh failed:",error); }
+  }
+  $("refresh-button").addEventListener("click",refresh);
+  $("copy-button").addEventListener("click",async()=>{
+    if(!latestStats)return;
+    const s=latestStats.system,c=latestStats.cpu,m=latestStats.memory;
+    const summary=["SysWatch system summary",`OS: ${s.name}`,`Hostname: ${s.hostname}`,`Architecture: ${s.architecture}`,`CPU: ${c.model}`,`Cores: ${c.physical_cores ?? "?"} physical / ${c.logical_cores ?? "?"} logical`,`RAM: ${bytes(m.used)} used / ${bytes(m.total)} total (${percent(m.percent)})`,`Python: ${s.python}`,"Note: Values are best-effort readings from the environment visible to SysWatch."].join("\n");
+    try{await navigator.clipboard.writeText(summary);$("copy-button").textContent="✓ Copied";setTimeout(() => $("copy-button").textContent="Copy system summary",1600);}catch{$("copy-button").textContent="Clipboard unavailable";setTimeout(() => $("copy-button").textContent="Copy system summary",1600);}
+  });
+  $("surprise-button").addEventListener("click",()=>{const fact=facts[Math.floor(Math.random()*facts.length)];setText("mood-description",fact);$("surprise-button").textContent="✦ Another fact";});
+  refresh();setInterval(refresh,3000);
+</script>
+</body>
+</html>
